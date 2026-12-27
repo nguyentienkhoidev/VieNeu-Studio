@@ -270,7 +270,7 @@ impl PilotApp {
             is_generating: false,
             previewing_voice_id: None,
             voices: Vec::new(),
-            selected_voice_idx: 1,
+            selected_voice_idx: 0,
             voice_search: String::new(),
             region_filter: RegionFilter::All,
             voice_mode: VoiceMode::Preset,
@@ -1023,10 +1023,11 @@ impl eframe::App for PilotApp {
                 WorkerEvent::Ready(voices) => {
                     self.is_ready = true;
                     self.is_error = false;
+                    self.selected_voice_idx = voices
+                        .iter()
+                        .position(|v| v.id.eq_ignore_ascii_case("Adam bựa") || v.desc.contains("Adam bựa"))
+                        .unwrap_or(0);
                     self.voices = voices;
-                    if self.selected_voice_idx >= self.voices.len() {
-                        self.selected_voice_idx = 0;
-                    }
                     self.status = format!(
                         "Engine sẵn sàng • {} giọng Preset + {} giọng Clone đã lưu",
                         self.voices.len(),
