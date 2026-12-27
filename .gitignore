@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target/
+
+# Local Python virtual environment & caches
+/.venv/
+**/__pycache__/
+*.pyc
+
+# Unpacked dist staging folders (keep final .dmg & .zip installers!)
+/dist/macos/
+/dist/windows/
+
+# Generated test audio outputs
+/outputs/*.wav
+/outputs/*.mp3
+/outputs/*.srt
+
+# macOS / OS junk
+.DS_Store
+Thumbs.db

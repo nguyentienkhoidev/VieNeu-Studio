@@ -1,0 +1,39 @@
+name: Build VieNeu Studio (macOS & Windows)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "pilot-v*"
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: pilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Package macOS .app and .dmg
+        run: bash scripts/package_macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VieNeu-Studio-macOS-arm64
+          path: pilot/dist/VieNeu-Studio-macOS-arm64.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Package Windows .exe and .zip
+        shell: pwsh
+        run: .\scripts\build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VieNeu-Studio-Windows-x64
+          path: pilot/dist/VieNeu-Studio-Windows-x64.zip
